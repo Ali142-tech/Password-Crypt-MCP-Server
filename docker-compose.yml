@@ -1,0 +1,17 @@
+version: '3.8'
+
+services:
+  password-crypt-mcp:
+    build: .
+    container_name: password-crypt-server
+    restart: unless-stopped
+    environment:
+      - PYTHONUNBUFFERED=1
+    volumes:
+      - ./logs:/app/logs
+    networks:
+      - mcp-network
+
+networks:
+  mcp-network:
+    driver: bridge
